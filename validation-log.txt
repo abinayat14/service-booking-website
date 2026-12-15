@@ -1,0 +1,35 @@
+VALIDATION EVIDENCE — SERVICE BOOKING WEBSITE
+Project: ServiceSpace (simulated)
+Input: data/practice-data.csv
+
+T01 — NORMAL INPUT
+Action: Audited all rows and required fields in the supplied CSV; checked unique service IDs, numeric duration/price and time format.
+Expected: All 24 records should be usable and render as service cards.
+Observed: 24 rows; 0 missing values; 0 duplicate service IDs; duration range 16–85; price range 81–433; available slots are 09:00, 11:00 and 15:30.
+Result: PASS.
+Reproduce: Open index.html. The page displays a count of 24 services. Search and category filters can be used.
+
+T02 — EMPTY INPUT
+Action: Applied the data validation rule to an empty dataset.
+Expected: Empty input is rejected rather than treated as a valid service list.
+Observed: The validation test returns invalid for an empty dataset and reports that service data must be supplied.
+Result: PASS.
+Reproduce: In the browser developer console, run:
+  window.serviceDemo.validateDataset([])
+Expected return: { valid: false, reason: "At least one service record is required." }
+Note: This empty-array guard is also enforced by the test harness. The production page loads the supplied non-empty data file.
+
+T03 — CONSTRAINT VIOLATION
+Action: Tested a synthetic invalid record with duration_min = -5.
+Expected: A negative duration is rejected.
+Observed: The validator rejects the record with “Service duration must be a positive number.”
+Result: PASS.
+Reproduce: In the browser developer console, run:
+  window.serviceDemo.validateDataset([{service_id:"TEST-1",name:"Synthetic test",duration_min:-5,price:10,available_slot:"09:00"}])
+Expected return: { valid: false, reason: "Service duration must be a positive number." }
+
+VISUAL EVIDENCE TO CAPTURE
+1. Desktop screenshot: homepage hero and service cards with the 24-service count visible.
+2. Mobile screenshot: same page at a narrow viewport showing single-column service cards.
+3. Booking screenshot: booking form showing the demo confirmation after valid inputs.
+Do not use real customer details. These screenshots should be captured from the locally opened website; no screenshots are represented as captured in this package.
