@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse fictional practice services and try a simulated booking.">
+  <title>ServiceSpace | Service Booking Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/services.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="ServiceSpace home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>ServiceSpace<small>BOOKING DEMO</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a class="nav-cta" href="#booking">Book now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">SIMPLE · CLEAR · CONVENIENT</p>
+          <h1>Make time for<br><span>what matters.</span></h1>
+          <p class="hero-lede">Explore our sample services, choose an available time, and try the booking experience.</p>
+          <a class="button button-primary" href="#services">Explore services <span aria-hidden="true">→</span></a>
+          <p class="hero-note">A fictional project demonstration using supplied practice data.</p>
+        </div>
+        <div class="hero-panel" aria-label="Booking overview">
+          <div class="panel-top"><span class="status-dot"></span> SAMPLE AVAILABILITY</div>
+          <div class="calendar-icon" aria-hidden="true">▦</div>
+          <p class="panel-label">Your next appointment</p>
+          <p class="panel-time">09:00 <span>·</span> 11:00 <span>·</span> 15:30</p>
+          <div class="panel-divider"></div>
+          <div class="panel-bottom"><span>24 sample services</span><strong>Ready to explore</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Website features">
+      <div class="container trust-items">
+        <span><b aria-hidden="true">✓</b> Clear service details</span>
+        <span><b aria-hidden="true">✓</b> Simple booking form</span>
+        <span><b aria-hidden="true">✓</b> Responsive layout</span>
+      </div>
+    </section>
+
+    <section class="section container" id="services">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR SERVICE</p><h2>Explore our services</h2>
+          <p class="section-lede">Choose a sample service to see its duration, price and available time.</p></div>
+        <label class="search-wrap"><span class="sr-only">Search services</span>
+          <span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search services…" autocomplete="off">
+        </label>
+      </div>
+      <div class="filter-row">
+        <div class="filter-buttons" role="group" aria-label="Filter services">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All services</button>
+          <button class="filter-button" type="button" data-filter="Sample A" aria-pressed="false">Sample A</button>
+          <button class="filter-button" type="button" data-filter="Sample B" aria-pressed="false">Sample B</button>
+          <button class="filter-button" type="button" data-filter="Sample C" aria-pressed="false">Sample C</button>
+        </div>
+        <p id="resultCount" class="result-count" aria-live="polite">Loading services…</p>
+      </div>
+      <div id="serviceGrid" class="service-grid" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state" hidden>No services match your search. Try another name or filter.</p>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="container">
+        <p class="eyebrow">THREE SIMPLE STEPS</p><h2>How booking works</h2>
+        <div class="steps-grid">
+          <article class="step"><span>01</span><h3>Browse</h3><p>Review the sample services and compare details.</p></article>
+          <article class="step"><span>02</span><h3>Choose</h3><p>Select a service and an available sample time.</p></article>
+          <article class="step"><span>03</span><h3>Confirm</h3><p>Submit the form to see a local demo confirmation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container booking-section" id="booking">
+      <div class="booking-intro"><p class="eyebrow">READY WHEN YOU ARE</p><h2>Book a sample service</h2>
+        <p class="section-lede">This form demonstrates front-end validation only. It does not create a real appointment.</p>
+        <div class="booking-callout"><span aria-hidden="true">ⓘ</span><p>All service names, prices, durations and times are fictional practice values from the supplied CSV.</p></div>
+      </div>
+      <form id="bookingForm" class="booking-form" novalidate>
+        <div class="form-heading"><h3>Your booking details</h3><span>DEMO FORM</span></div>
+        <div class="form-field"><label for="customerName">Your name</label><input id="customerName" name="customerName" type="text" autocomplete="name" required minlength="2" maxlength="60" placeholder="Enter your name"><small class="field-error" id="nameError"></small></div>
+        <div class="form-field"><label for="serviceSelect">Select a service</label><select id="serviceSelect" name="serviceId" required><option value="">Choose a service</option></select><small class="field-error" id="serviceError"></small></div>
+        <div class="form-field"><label for="slotSelect">Available time</label><select id="slotSelect" name="slot" required><option value="">Choose a time</option></select><small class="field-error" id="slotError"></small></div>
+        <button class="button button-primary submit-button" type="submit">Confirm demo booking <span aria-hidden="true">→</span></button>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+        <p class="form-footnote">No personal information is sent or stored.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner">
+    <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">S</span><span>ServiceSpace<small>BOOKING DEMO</small></span></a>
+    <p>Simulated service booking website · Internship Task 01</p>
+  </div></footer>
+</body>
+</html>
